@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn clean install:*)",
+      "Bash(cmd /c \"cd /d x:\\_work\\karate-demo && mvn clean install -DskipTests\")",
+      "Bash(cmd /c \"mvn --version\")",
+      "Bash(powershell -Command \"cd ''x:\\_work\\karate-demo''; mvn --version\")",
+      "Bash(\"C:\\_work\\maven\\bin\\mvn.cmd\" --version)",
+      "Bash(\"C:\\_work\\maven\\bin\\mvn.cmd\" clean install -DskipTests)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
