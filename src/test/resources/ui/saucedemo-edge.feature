@@ -2,28 +2,7 @@ Feature: SauceDemo UI Automation (Single Browser - Edge)
 
 Scenario: Complete purchase flow with logout
     # --- Browser configuration (Edge) ---
-    * def edgeConfig =
-    """
-    {
-      "type": "msedge",
-      "executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-      "highlight": true,
-      "retryInterval": 2000,
-      "args": [
-        "--inprivate",
-        "--disable-save-password-bubble",
-        "--disable-infobars",
-        "--disable-notifications",
-        "--disable-popup-blocking",
-        "--disable-features=PasswordManager,AutofillEnableAccountWalletStorage,AutofillServerCommunication,EnablePasswordsAccountStorage,CredentialManagerAPI"
-      ],
-      "prefs": {
-        "credentials_enable_service": false,
-        "profile.password_manager_enabled": false
-      }
-    }
-"""
-* configure driver = edgeConfig
+    * configure driver = { type: 'msedge', addOptions: ['--remote-allow-origins=*', '--inprivate'] }
 * driver 'https://www.saucedemo.com/'
 
     * karate.log("🚀 Running on single browser: Edge")
